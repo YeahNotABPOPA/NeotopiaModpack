@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z" /></svg>
+    </div>
+    <div class="titles">
+      <div class="title">NeoPack</div>
+      <div class="status" id="status">connecting…</div>
+    </div>
+    <label class="switch" title="Master switch">
+      <input type="checkbox" id="master" aria-label="Master switch" disabled />
+      <i></i>
+    </label>
+  </header>
+
+  <section class="modules" id="modules">
+    <div class="mod" data-key="fishing">
+      <span class="ico fish"></span>
+      <div class="txt"><b>Auto fishing</b><span data-live="fishing">off</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="fishing.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="bird">
+      <span class="ico bird"></span>
+      <div class="txt"><b>Neo Bird</b><span data-live="bird">off</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="bird.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="visual">
+      <span class="ico eye"></span>
+      <div class="txt"><b>Visual engine</b><span data-live="visual">overlay on</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="visual.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="scanner">
+      <span class="ico radar"></span>
+      <div class="txt"><b>Scanner</b><span data-live="scanner">0 butterflies</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="scanner.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="finder">
+      <span class="ico world"></span>
+      <div class="txt"><b>World finder</b><span data-live="finder">idle</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="finder.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="farm">
+      <span class="ico seed"></span>
+      <div class="txt"><b>Smart farm</b><span data-live="farm">off</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="farm.on" /><i></i></label>
+    </div>
+    <div class="mod" data-key="cleaner">
+      <span class="ico trash"></span>
+      <div class="txt"><b>World cleaner</b><span data-live="cleaner">off</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="cleaner.on" /><i></i></label>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="stat"><b id="stCatch">0</b><span>caught</span></div>
+    <div class="stat"><b id="stBest">0</b><span>bird best</span></div>
+    <div class="stat"><b id="stButter">0</b><span>butterflies</span></div>
+    <div class="stat"><b id="stFree">0</b><span>free worlds</span></div>
+  </section>
+
+  <section class="actions">
+     <button id="open" class="primary" disabled>Open menu</button>
+     <button id="reload" disabled>Reload page</button>
+  </section>
+
+  <footer id="foot">Alt+B opens the in-page menu</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "NeoPack",
+  "version": "1.5.0",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://playneotopia.com/*", "https://*.playneotopia.com/*", "https://api.telegram.org/*"],
+  "action": {
+    "default_title": "NeoPack",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://playneotopia.com/*", "https://*.playneotopia.com/*"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN",
+      "js": [
+        "src/shared.js",
+        "src/token.js",
+        "src/net.js",
+        "src/gamedata.js",
+        "src/core.js",
+        "src/game.js",
+        "src/movement.js",
+        "src/session-recorder.js",
+        "src/scanner.js",
+        "src/visual.js",
+        "src/parkour.js",
+        "src/actions.js",
+        "src/player.js",
+        "src/focus.js",
+        "src/fishing.js",
+        "src/bird/physics.js",
+        "src/bird/predictor.js",
+        "src/bird/telemetry.js",
+        "src/bird/controller.js",
+        "src/finder.js",
+        "src/farm-cycle.js",
+        "src/auto-farm.js",
+        "src/cleaner.js",
+        "src/hub.js"
+      ]
+    },
+    {
+      "matches": ["https://playneotopia.com/*", "https://*.playneotopia.com/*"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "js": ["bridge.js"]
+    }
+  ]
+}

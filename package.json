@@ -1,6 +1,6 @@
 {
   "name": "neopack",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "description": "Chrome extension (Manifest V3) for playneotopia.com: tools plus the auth-token reporter.",
   "scripts": {

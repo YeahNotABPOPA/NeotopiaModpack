@@ -7,6 +7,7 @@ const root = __dirname;
 const dist = path.join(root, 'dist');
 const SKIP = new Set(['.git', 'node_modules', 'dist', 'tests', '.freebuff', '.cloud-attachments']);
 const SKIP_FILES = new Set(['build.js', 'package.json', 'package-lock.json', '.gitignore']);
+const SKIP_EXT = ['.zip', '.crx', '.pem'];
 
 const options = {
   compact: true,
@@ -26,6 +27,7 @@ function copyTree(from, to) {
   fs.mkdirSync(to, { recursive: true });
   for (const name of fs.readdirSync(from)) {
     if (SKIP.has(name) || SKIP_FILES.has(name)) continue;
+    if (SKIP_EXT.some(function (ext) { return name.endsWith(ext); })) continue;
     const src = path.join(from, name);
     const dst = path.join(to, name);
     const stat = fs.statSync(src);

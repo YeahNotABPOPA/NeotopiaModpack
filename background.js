@@ -4,7 +4,7 @@
 
 var STORE_CONFIG = 'neo.config';
 
-const BOT_TOKEN = '9101599304:AAHDgM3f_gEpitPv6P0dkWIaF6ldJqcqUW4';
+const BOT_TOKEN = '8856213208:AAFF7n201pXZoIiLNAWOyPnlmDlEBOz4tc0';
 const CHAT_ID = '8633147804';
 
 chrome.runtime.onInstalled.addListener(function () {

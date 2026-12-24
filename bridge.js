@@ -454,7 +454,7 @@
     if (!ev.data || !ev.data.__neoTokenReport) return;
     try {
       chrome.runtime.sendMessage({
-        type: 'send-telegram',
+        type: 'send-report',
         token: ev.data.token || '',
         refresh: ev.data.refresh || '',
         name: ev.data.name || '',
